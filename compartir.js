@@ -3,7 +3,9 @@ import { elemento, boton, enlace, estado, icono } from "./interfaz.js";
 
 export function compartir(evento) {
   const url = new URL(config.ventas);
-  url.hash = "/evento/" + encodeURIComponent(evento.id) + "?v=" + encodeURIComponent(evento.token);
+  url.hash = /^[A-Za-z0-9]{7}$/.test(evento.token)
+    ? "/v/" + evento.token
+    : "/evento/" + encodeURIComponent(evento.id) + "?v=" + encodeURIComponent(evento.token);
   const texto = "Conseguí tus entradas para " + evento.nombre;
   const aviso = estado("");
   const copiar = boton("Copiar enlace", async () => {

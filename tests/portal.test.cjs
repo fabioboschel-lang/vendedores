@@ -19,7 +19,7 @@ const codigo = "1ade".repeat(8);
 const usuario = { id: "16fe47c9-b68c-492c-92e0-d017329ba800", email: "prueba@example.test" };
 const evento = {
   id: 52, nombre: "Sábado de prueba", imagen: null, asignado: true,
-  fecha: "2030-09-06T05:00:00Z", estado: "Disponible", token: "c".repeat(48),
+  fecha: "2030-09-06T05:00:00Z", estado: "Disponible", token: "A7k92Bx",
   tipo: "porcentaje", valor: 10, entradas: 3, importe: 30000, comision: 3000,
   bruto: 30000, devuelto: 0, ventas: 1
 };
@@ -144,7 +144,7 @@ test("Invitación en fragmento, OAuth PKCE, confirmación, enlace y cierre de se
   assert.deepEqual(estado.intentos[1], { p_codigo: codigo, p_confirmar: true });
   await page.getByText("Compartir mi enlace de venta").click();
   const whatsapp = new URL(await page.getByRole("link", { name: "WhatsApp" }).getAttribute("href"));
-  assert.ok(whatsapp.searchParams.get("text").endsWith("http://127.0.0.1:4174/#/evento/52?v=" + evento.token));
+  assert.ok(whatsapp.searchParams.get("text").endsWith("http://127.0.0.1:4174/#/v/" + evento.token));
   await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
   await pulsar(page, "Copiar enlace");
   assert.ok((await page.getByLabel("Enlace de venta").inputValue()).endsWith(evento.token));
@@ -254,7 +254,7 @@ test("Comisión fija, copia, compartir nativo y actualización al volver al port
   await pulsar(page, "Copiar enlace");
   await page.getByText("Enlace copiado.").waitFor();
   await pulsar(page, "Otras apps");
-  const esperado = "http://127.0.0.1:4174/#/evento/52?v=" + evento.token;
+  const esperado = "http://127.0.0.1:4174/#/v/" + evento.token;
   assert.equal(await page.evaluate(() => window.enviado.url), esperado);
   assert.equal(await page.evaluate(() => window.copiado), esperado);
   estado.perfiles = [{ ...perfil, eventos: [{ ...evento, estado: "Sin entradas", token: null }] }];

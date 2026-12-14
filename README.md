@@ -46,3 +46,10 @@ Si se prefiere el navegador administrado por Playwright, ejecutar `npx playwrigh
 3. En el proyecto WELINK, añadir `https://vendedores.passflow.space/` a **Redirect URLs** sin sustituir el dominio del organizador. Verificar en Google la URL de retorno de Supabase `https://qexgbswdbwlpydolpcll.supabase.co/auth/v1/callback`. Revisar CORS del acceso a Auth y PostgREST desde ese dominio. El portal no llama a las funciones de cobro.
 4. Coordinar las versiones del backend, la web pública y el panel antes de compartir invitaciones. Solo el origen exacto `https://vendedores.passflow.space` selecciona la configuración de producción de `config.js`. Probar el retorno real de OAuth en el entorno autorizado antes de habilitar el acceso general.
 5. Si hay que retirar el portal, restaurar la versión publicada anterior o una página de mantenimiento. Deshabilitar el acceso del panel y la atribución nueva según el plan de SOCIO.APP y eventos. Mantener la confirmación de compras pendientes y conservar perfiles, órdenes, movimientos y pagos registrados.
+
+### Enlaces de siete caracteres
+
+Publicar el soporte de ambos formatos en ventas y pagos antes de aplicar la migración
+`20261214120000_vendedores_codigo_corto.sql` en WELINK y activar este portal.
+Los códigos nuevos se comparten como `#/v/A7k92Bx`. Las asignaciones previas
+conservan el token y la URL originales. Los códigos de invitación no cambian.
